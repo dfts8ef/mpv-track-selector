@@ -12,7 +12,7 @@ Auto select audio, subtitle, secondary-subtitle tracks based on defined profiles
 - Define profiles to match specific types of media, e.g. Anime Subbed, Anime Dubbed, Foreign, Non Linguistic, etc.
 - Granular control over matching audio/subtitle tracks by their tags and flags
 - Language code conversion
-- Ability to filter multiple matches via: id, default, title, codec, channels, bitrate
+- Ability to filter multiple matches via: id, default, title, codec, channels, bitrate, lang, original, commentary
 - Secondary subtitle support
 - Automatic selection
 - Maintain profile on next/prev
@@ -33,6 +33,8 @@ Auto select audio, subtitle, secondary-subtitle tracks based on defined profiles
 | audio_forced | boolean | Yes | `"audio_forced": "no"` |
 | audio_hearing-impaired | boolean | Yes | `"audio_hearing-impaired": "no"` |
 | audio_visual-impaired | boolean | Yes | `"audio_visual-impaired": "no"` |
+| audio_original | boolean | Yes | `"audio_original": "yes"` |
+| audio_commentary | boolean | Yes | `"audio_commentary": "yes"` |
 | audio_external | boolean | Yes | `"audio_external": "yes"` |
 | audio_codec | array | Yes | `"audio_codec": ["flac", "dts"]` |
 | subtitle_lang | array | Yes | `"subtitle_lang": ["eng"]` |
@@ -41,7 +43,9 @@ Auto select audio, subtitle, secondary-subtitle tracks based on defined profiles
 | subtitle_forced | boolean | Yes | `"subtitle_forced": "yes"` |
 | subtitle_hearing-impaired | boolean | Yes | `"subtitle_hearing-impaired": "no"` |
 | subtitle_visual-impaired | boolean | Yes |  `"subtitle_visual-impaired": "no"` |
-| subtitle_external | boolean | Yes | `"subtitle_external": "yes"` |
+| subtitle_original | boolean | Yes | `"audio_original": "yes"` |
+| subtitle_commentary | boolean | Yes | `"audio_commentary": "no"` |
+| subtitle_external | boolean | Yes | `"subtitle_external": "no"` |
 | subtitle_codec | array | Yes | `"subtitle_codec": ["!hdmv_pgs_subtitle", "!dvd_subtitle"]`
 | secondary_subtitle_lang | array | Yes | `"secondary_subtitle_lang": ["de"]` |
 | secondary_subtitle_title | array | Yes | `"secondary_subtitle_title": ["dialog?"]` |
@@ -49,6 +53,8 @@ Auto select audio, subtitle, secondary-subtitle tracks based on defined profiles
 | secondary_subtitle_forced | boolean | Yes | `"secondary_subtitle_forced": "yes"` |
 | secondary_subtitle_hearing-impaired | boolean | Yes | `"secondary_subtitle_hearing-impaired": "no"` |
 | secondary_subtitle_visual-impaired | boolean | Yes |  `"secondary_subtitle_visual-impaired": "no"` |
+| secondary_subtitle_commentary | boolean | Yes | `"audio_commentary": "no"` |
+| secondary_subtitle_external | boolean | Yes | `"subtitle_external": "no"` |
 | secondary_subtitle_external | boolean | Yes | `"secondary_subtitle_external": "no"` |
 | secondary_subtitle_codec | array | Yes | `"secondary_subtitle_codec": ["ass", "subrip"]` |
 
@@ -68,7 +74,7 @@ Auto select audio, subtitle, secondary-subtitle tracks based on defined profiles
 ### Configuration File
 - Adjust options here, not the script. Options include:
   - Location of profiles, languages, exceptions
-  - For forced/hearing-impaired/visual-impaired check title as well, since not all tracks are tagged/flagged correctly
+  - For forced/hearing-impaired/visual-impaired/original/commentary check title as well, since not all tracks are tagged/flagged correctly
   - Audio/Subtitle precedence if multiple tracks match
   - Keybinding for toggling exceptions (`e`) and showing profile menu (`p`)
   - OSD message settings

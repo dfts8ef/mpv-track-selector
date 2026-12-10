@@ -12,13 +12,12 @@ local options =
     forced_title_check = true,
     hearing_impaired_title_check = true,
     visual_impaired_title_check = true,
+    original_title_check = true,
+    commentary_title_check = true,
 
-    -- Commentary and Original flags not properties of track-list yet
-    -- commentary_title_check=true
-
-    -- codec, bitrate (highest), id (lowest), default (flag), title, lang, channels (audio)
-    audio_precedence = "codec,channels,title,default,bitrate,id,lang",
-    subtitle_precedence = "codec,title,default,id",
+    -- codec, bitrate (highest), id (lowest), default (flag), title, lang, channels (audio), original (flag), commentary (flag)
+    audio_precedence = "codec,channels,original,title,default,bitrate,id",
+    subtitle_precedence = "codec,original,title,default,id",
 
     -- Audio codec ordered by uncompressed to lossless to lossy compressed
     audio_codec_order = "pcm,dts-hd,truehd,flac,dts,opus,eac3,ac3,aac,vorbis,mp3,mp2",
@@ -111,10 +110,12 @@ local function get_track_list()
     for _, track in ipairs(track_list) do
         if track.type == "audio" then
             table.insert(audio_tracks, track)
+--             print(utils.to_string(track))
 --             log(utils.to_string(track))
         elseif track.type == "sub" then
             table.insert(subtitle_tracks, track)
             -- log(utils.to_string(track))
+--             print(utils.to_string(track))
         end
     end
 end
@@ -209,8 +210,10 @@ local function match_flag_title(track, preference, property)
         found = title:find("sdh") or title:find("%[cc%]") or title:find("%(cc%)")
     elseif property == "visual-impaired" then
         found = title:find("descrip")
---     elseif property == "commentary" then
---         found = title:find("comment")
+    elseif property == "original" then
+        found = title:find("original")
+    elseif property == "commentary" then
+        found = title:find("comment")
     end
 
     if found then
@@ -469,10 +472,15 @@ local function match_precedence(track_ids, tracks, precedences, track_type)
                     table.insert(tracks_matching_precedence, id)
                 end
 
---             elseif precedence == "original" then
---                 if tracks[id]["original"] then
---                     table.insert(tracks_matching_precedence, id)
---                 end
+            elseif precedence == "original" then
+                if tracks[id]["original"] then
+                    table.insert(tracks_matching_precedence, id)
+                end
+
+            elseif precedence == "commentary" then
+                if tracks[id]["commentary"] then
+                    table.insert(tracks_matching_precedence, id)
+                end
             end
         end
 
@@ -559,9 +567,8 @@ end
 local function match_profiles(profiles)
     local properties =
     {
-        "lang", "title", "default", "forced", "hearing-impaired", "visual-impaired", "external", "codec"
+        "lang", "title", "default", "forced", "hearing-impaired", "visual-impaired", "external", "codec", "original", "commentary"
     }
-    -- "original", "commentary"
 
     for _, profile in ipairs(profiles) do
         log("\n" .. profile.description)

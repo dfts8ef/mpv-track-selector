@@ -114,7 +114,7 @@ local function get_track_list()
 --             log(utils.to_string(track))
         elseif track.type == "sub" then
             table.insert(subtitle_tracks, track)
-            -- log(utils.to_string(track))
+--             log(utils.to_string(track))
 --             print(utils.to_string(track))
         end
     end
@@ -466,11 +466,15 @@ local function match_precedence(track_ids, tracks, precedences, track_type)
                 tracks_matching_precedence = find_earliest_precedence(track_type, precedence, track_channels, id)
 
             elseif precedence == "bitrate" then
-                local track_bitrate = tonumber(tracks[id]["metadata"]["BPS"])
-                if track_bitrate > current_highest_bitrate then
-                    current_highest_bitrate = track_bitrate
-                    table.insert(tracks_matching_precedence, id)
+                local track_bitrate
+                if tracks[id]["metadata"] then
+                    track_bitrate = tonumber(tracks[id]["metadata"]["BPS"])
+                    if track_bitrate > current_highest_bitrate then
+                        current_highest_bitrate = track_bitrate
+                        table.insert(tracks_matching_precedence, id)
+                    end
                 end
+
 
             elseif precedence == "original" then
                 if tracks[id]["original"] then

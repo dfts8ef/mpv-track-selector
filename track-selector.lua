@@ -436,7 +436,8 @@ local function match_precedence(track_ids, tracks, precedences, track_type)
                 end
 
             elseif precedence == "lang" then
-                precedence, track = handle_language_codes(precedence, tracks[id]["lang"])
+                local track_lang = tracks[id]["lang"]:lower()
+                tracks_matching_precedence = find_earliest_precedence(track_type, precedence, track_lang, id)
                 if precedence == track then
                     table.insert(tracks_matching_precedence, id)
                 end
@@ -474,7 +475,6 @@ local function match_precedence(track_ids, tracks, precedences, track_type)
                         table.insert(tracks_matching_precedence, id)
                     end
                 end
-
 
             elseif precedence == "original" then
                 if tracks[id]["original"] then
@@ -576,6 +576,7 @@ local function match_profiles(profiles)
 
     for _, profile in ipairs(profiles) do
         log("\n" .. profile.description)
+--         print("\n" .. profile.description)
 
         local audio_matches = {}
         local subtitle_matches = {}
